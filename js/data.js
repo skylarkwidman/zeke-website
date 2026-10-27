@@ -2,7 +2,7 @@
 // A gallery is either a list of images ({ src, caption }) shown directly,
 // or a list of projects ({ title, images }) shown as thumbnails that open into their images.
 const SITE = {
-  name: "Zeke Cambey",
+  name: "Ezekiel Cambey",
 
   nav: [
     { label: "Selected Works", href: "index.html" },
