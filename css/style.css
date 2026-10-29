@@ -110,6 +110,12 @@ img { max-width: 100%; display: block; }
   color: #404040;
 }
 
+.project-count {
+  font-size: 13px;
+  text-align: center;
+  color: var(--muted);
+}
+
 .image-caption {
   font-size: 14px;
   line-height: 1.4em;

@@ -48,6 +48,25 @@
     return body.map((r) => Object.fromEntries(head.map((h, i) => [h, r[i] || ""])));
   }
 
+  const toImage = (r) => ({
+    src: r.path,
+    title: r.title,
+    medium: r.medium,
+    year: r.year,
+    caption: [r.title, r.medium, r.year].filter(Boolean).join(", "),
+  });
+
+  // Rows sharing a series become one project; rows without a series stand alone
+  function groupBySeries(rows) {
+    const groups = new Map();
+    rows.forEach((r) => {
+      const key = r.series || r.title;
+      if (!groups.has(key)) groups.set(key, { title: key, images: [] });
+      groups.get(key).images.push(toImage(r));
+    });
+    return [...groups.values()];
+  }
+
   // Images listed in images/images.csv replace the placeholders for their category
   fetch("images/images.csv")
     .then((r) => (r.ok ? r.text() : ""))
@@ -55,13 +74,7 @@
     .then((text) => {
       const rows = text ? parseCsv(text).filter((r) => r.category === page) : [];
       if (rows.length)
-        SITE.galleries[page] = rows.map((r) => ({
-          src: r.path,
-          title: r.title,
-          medium: r.medium,
-          year: r.year,
-          caption: [r.title, r.medium, r.year].filter(Boolean).join(", "),
-        }));
+        SITE.galleries[page] = rows.some((r) => r.series) ? groupBySeries(rows) : rows.map(toImage);
       init();
     });
 
@@ -118,6 +131,7 @@
           <a class="project" href="#${slug(p.title)}">
             <div class="project-image"><img src="${p.images[0].src}" alt="${p.title}" loading="lazy"></div>
             <h2 class="project-title">${p.title}</h2>
+            <div class="project-count">${p.images.length} ${p.images.length === 1 ? "work" : "works"}</div>
           </a>`
         )
         .join("")}</div>`;

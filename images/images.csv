@@ -1,14 +1,113 @@
-path,category,title,medium,year
-images/selected-works/01-hey-what.jpg,selected-works,Hey! What?,"Oil paint, acrylic paint, low fire ceramic, nails, found pallet, found chair",2026
-images/selected-works/02-artists-dreams.jpg,selected-works,Artist’s Dreams,Oil on canvas,2026
-images/selected-works/03-bus-ride-red-hill.jpg,selected-works,Bus ride red hill,Oil on panel,2025
-images/selected-works/04-dead-rodent-big-sky.jpg,selected-works,"dead rodent, big sky",Oil on canvas,2025
-images/selected-works/05-death-mask.jpg,selected-works,Death mask,Oil on board,2025
-images/selected-works/06-island-body.jpg,selected-works,Island body,Oil on board,2025
-images/selected-works/07-worm.jpg,selected-works,Worm,Oil on board,2026
-images/selected-works/08-black-lake-mirror.jpg,selected-works,Black lake mirror,Oil on board,2026
-images/selected-works/09-face-map.jpg,selected-works,Face Map,Oil on canvas,2025
-images/selected-works/10-jesus-saves-10b-souls.jpg,selected-works,Jesus saves 10b souls and sends them all to heaven,Oil on board,2026
-images/selected-works/11-lighthouse-camping-dream.jpg,selected-works,Lighthouse camping dream,Oil on board,2026
-images/selected-works/12-socks.jpg,selected-works,Socks,Oil on board,2025
-images/selected-works/13-shrine-city.jpg,selected-works,Shrine City,Oil on board,2026
+path,category,series,title,medium,year
+images/selected-works/01-hey-what.jpg,selected-works,,Hey! What?,"Oil paint, acrylic paint, low fire ceramic, nails, found pallet, found chair",2026
+images/selected-works/02-artists-dreams.jpg,selected-works,,Artist’s Dreams,Oil on canvas,2026
+images/selected-works/03-bus-ride-red-hill.jpg,selected-works,,Bus ride red hill,Oil on panel,2025
+images/selected-works/04-dead-rodent-big-sky.jpg,selected-works,,"dead rodent, big sky",Oil on canvas,2025
+images/selected-works/05-death-mask.jpg,selected-works,,Death mask,Oil on board,2025
+images/selected-works/06-island-body.jpg,selected-works,,Island body,Oil on board,2025
+images/selected-works/07-worm.jpg,selected-works,,Worm,Oil on board,2026
+images/selected-works/08-black-lake-mirror.jpg,selected-works,,Black lake mirror,Oil on board,2026
+images/selected-works/09-face-map.jpg,selected-works,,Face Map,Oil on canvas,2025
+images/selected-works/10-jesus-saves-10b-souls.jpg,selected-works,,Jesus saves 10b souls and sends them all to heaven,Oil on board,2026
+images/selected-works/11-lighthouse-camping-dream.jpg,selected-works,,Lighthouse camping dream,Oil on board,2026
+images/selected-works/12-socks.jpg,selected-works,,Socks,Oil on board,2025
+images/selected-works/13-shrine-city.jpg,selected-works,,Shrine City,Oil on board,2026
+images/large-paintings/01-the-story-of-life-and-death.jpg,large-paintings,,The Story of Life and Death,Oil on board,2026
+images/large-paintings/02-cain-kills-abel-and-creates-evil.jpg,large-paintings,,Cain Kills Abel and Creates Evil,Oil on board,2026
+images/large-paintings/03-flight.jpg,large-paintings,,Flight,Oil on canvas,2024
+images/large-paintings/04-floating-mouth-actor.jpg,large-paintings,,Floating mouth actor,Oil on canvas,2025
+images/large-paintings/05-inside-the-ocean.jpg,large-paintings,,Inside the Ocean,Oil on canvas,2026
+images/large-paintings/06-jesus-walks-in-water.jpg,large-paintings,,Jesus Walks in Water,Oil on canvas,2026
+images/large-paintings/07-midnight-headache-walk.jpg,large-paintings,,Midnight Headache Walk,Oil on canvas,2026
+images/large-paintings/08-shroud-of-turin.jpg,large-paintings,,Shroud of Turin,Oil on board,2026
+images/large-paintings/09-meditation.jpg,large-paintings,,Meditation,Oil on canvas,2025
+images/large-paintings/10-splinters-penance.jpg,large-paintings,,Splinters penance,Oil on canvas,2026
+images/large-paintings/11-the-tower.jpg,large-paintings,,The Tower,Oil on canvas,2023-26
+images/large-paintings/12-what-happens-inside-houses.jpg,large-paintings,,What Happens Inside Houses?,Oil on canvas,2026
+images/small-paintings/fragment-paintings/01-walk.jpg,small-paintings,Fragment Paintings,Walk,Oil on panel,2026
+images/small-paintings/fragment-paintings/02-tent.jpg,small-paintings,Fragment Paintings,Tent,Oil on panel,2026
+images/small-paintings/fragment-paintings/03-baby.jpg,small-paintings,Fragment Paintings,Baby,Oil on panel,2025
+images/small-paintings/fragment-paintings/04-pint.jpg,small-paintings,Fragment Paintings,Pint,Oil on panel,2025
+images/small-paintings/fragment-paintings/05-nap.jpg,small-paintings,Fragment Paintings,Nap,Oil on panel,2025
+images/small-paintings/fragment-paintings/06-christmas-lunch.jpg,small-paintings,Fragment Paintings,Christmas Lunch,Oil on panel,2025
+images/small-paintings/fragment-paintings/07-dead-flower.jpg,small-paintings,Fragment Paintings,Dead Flower,Oil on panel,2025
+images/small-paintings/fragment-paintings/08-bald.jpg,small-paintings,Fragment Paintings,Bald,Oil on panel,2026
+images/small-paintings/fragment-paintings/09-star.jpg,small-paintings,Fragment Paintings,Star,Oil on panel,2025
+images/small-paintings/fragment-paintings/10-face.jpg,small-paintings,Fragment Paintings,Face,Oil on paper,2025
+images/small-paintings/fragment-paintings/11-lean-on-hand.jpg,small-paintings,Fragment Paintings,Lean on Hand,Oil on panel,2025
+images/small-paintings/fragment-paintings/12-look-the-structures.jpg,small-paintings,Fragment Paintings,Look! The Structures,Oil on panel,2025
+images/small-paintings/fragment-paintings/13-mask.jpg,small-paintings,Fragment Paintings,Mask,Oil on panel,2025
+images/small-paintings/fragment-paintings/14-tutelage.jpg,small-paintings,Fragment Paintings,Tutelage,Oil on panel,2025
+images/small-paintings/fragment-paintings/15-concept.jpg,small-paintings,Fragment Paintings,Concept,Oil on panel,2025
+images/small-paintings/fragment-paintings/16-beach-ghost.jpg,small-paintings,Fragment Paintings,Beach Ghost,Oil on panel,2025
+images/small-paintings/fragment-paintings/17-untitled.jpg,small-paintings,Fragment Paintings,Untitled,Oil on paper,2025
+images/small-paintings/fragment-paintings/18-painted-self.jpg,small-paintings,Fragment Paintings,Painted Self,Oil on panel,2025
+images/small-paintings/fragment-paintings/19-tripwire.jpg,small-paintings,Fragment Paintings,Tripwire,Oil on paper,2025
+images/small-paintings/fragment-paintings/20-anonymous-death.jpg,small-paintings,Fragment Paintings,Anonymous death,Oil on panel,2025
+images/small-paintings/fragment-paintings/21-melting-train.jpg,small-paintings,Fragment Paintings,Melting Train,Oil on panel,2025
+images/small-paintings/fragment-paintings/22-walk.jpg,small-paintings,Fragment Paintings,Walk,Oil on panel,2025
+images/small-paintings/fragment-paintings/23-blinds.jpg,small-paintings,Fragment Paintings,Blinds,Oil on panel,2025
+images/small-paintings/fragment-paintings/24-cup-study-interior-exterior.jpg,small-paintings,Fragment Paintings,Cup Study (interior/exterior),Oil on panel,2025
+images/small-paintings/fragment-paintings/25-guitar.jpg,small-paintings,Fragment Paintings,Guitar,Oil on panel,2025
+images/small-paintings/fragment-paintings/26-sea-wind.jpg,small-paintings,Fragment Paintings,Sea Wind,Oil on panel,2025
+images/small-paintings/fragment-paintings/27-winter-nose.jpg,small-paintings,Fragment Paintings,Winter Nose,Oil on panel,2026
+images/small-paintings/fragment-paintings/28-zombie.jpg,small-paintings,Fragment Paintings,Zombie,Oil on panel,2025
+images/small-paintings/the-world/01-the-world.jpg,small-paintings,The World,The World,,
+images/small-paintings/the-world/02-the-world.jpg,small-paintings,The World,The World,,
+images/small-paintings/the-world/03-the-world.jpg,small-paintings,The World,The World,,
+images/small-paintings/the-world/04-the-world.jpg,small-paintings,The World,The World,,
+images/small-paintings/the-world/05-the-world.jpg,small-paintings,The World,The World,,
+images/small-paintings/the-world/06-the-world.jpg,small-paintings,The World,The World,,
+images/small-paintings/the-world/07-the-world.jpg,small-paintings,The World,The World,,
+images/small-paintings/the-world/08-the-world.jpg,small-paintings,The World,The World,,
+images/small-paintings/the-world/09-the-world.jpg,small-paintings,The World,The World,,
+images/small-paintings/studies/01-brick-wall.jpg,small-paintings,Studies,Brick Wall,Oil on panel,2025
+images/small-paintings/studies/02-we-build-house.jpg,small-paintings,Studies,We Build House,"Oil, oil stick, acrylic on unprimed canvas",2024
+images/small-paintings/studies/03-3.jpg,small-paintings,Studies,3,Oil on panel,2026
+images/small-paintings/studies/04-actor.jpg,small-paintings,Studies,Actor,Oil on panel,2025
+images/small-paintings/studies/05-and-kid.jpg,small-paintings,Studies,...and kid,Acrylic on canvas,2026
+images/small-paintings/studies/06-awning.jpg,small-paintings,Studies,Awning,Oil on canvas,2025
+images/small-paintings/studies/07-bean-spaceship.jpg,small-paintings,Studies,Bean Spaceship,Oil on canvas,2026
+images/small-paintings/studies/08-bed-mountain.jpg,small-paintings,Studies,Bed Mountain,Oil on paper,2026
+images/small-paintings/studies/09-lunar.jpg,small-paintings,Studies,Lunar,Oil on panel,2025
+images/small-paintings/studies/10-star-mantle.jpg,small-paintings,Studies,Star Mantle,Oil on canvas,2025
+images/small-paintings/studies/11-double.jpg,small-paintings,Studies,Double,Acrylic on canvas,2025
+images/small-paintings/studies/12-how-am-i-to-die.jpg,small-paintings,Studies,How am I to die?,Oil on panel,2026
+images/small-paintings/studies/13-face-face.jpg,small-paintings,Studies,"Face, Face",Oil on canvas,2026
+images/small-paintings/studies/14-i-dream-of-tenderness.jpg,small-paintings,Studies,I dream of tenderness,Oil on panel,2024
+images/small-paintings/studies/15-tower-study.jpg,small-paintings,Studies,Tower Study,Oil on panel,2024
+images/small-paintings/studies/16-purple-veil.jpg,small-paintings,Studies,Purple Veil,Oil on panel,2024
+images/small-paintings/studies/17-bell-study.jpg,small-paintings,Studies,Bell Study,Oil on panel,2024
+images/small-paintings/studies/18-hug.jpg,small-paintings,Studies,Hug,Oil on panel,2024
+images/small-paintings/studies/19-athena.jpg,small-paintings,Studies,Athena,Oil on panel,2024
+images/small-paintings/studies/20-knights.jpg,small-paintings,Studies,Knights,Oil on panel,2024
+images/small-paintings/studies/21-jesus-is-cornered.jpg,small-paintings,Studies,Jesus is cornered!,Oil on two canvases,2025
+images/small-paintings/studies/22-lake.jpg,small-paintings,Studies,Lake,Oil on canvas,2025
+images/small-paintings/studies/23-last-supper.jpg,small-paintings,Studies,Last Supper,Oil on panel,2024
+images/small-paintings/studies/24-untitled.jpg,small-paintings,Studies,,,
+images/small-paintings/studies/25-untitled.jpg,small-paintings,Studies,,,
+images/small-paintings/studies/26-untitled.jpg,small-paintings,Studies,,,
+images/small-paintings/studies/27-untitled.jpg,small-paintings,Studies,,,
+images/small-paintings/studies/28-untitled.jpg,small-paintings,Studies,,,
+images/small-paintings/studies/29-untitled.jpg,small-paintings,Studies,,,
+images/small-paintings/studies/30-untitled.jpg,small-paintings,Studies,,,
+images/small-paintings/studies/31-untitled.jpg,small-paintings,Studies,,,
+images/small-paintings/studies/32-untitled.jpg,small-paintings,Studies,,,
+images/small-paintings/studies/33-untitled.jpg,small-paintings,Studies,,,
+images/small-paintings/studies/34-untitled.jpg,small-paintings,Studies,,,
+images/small-paintings/studies/35-untitled.jpg,small-paintings,Studies,,,
+images/small-paintings/studies/36-untitled.jpg,small-paintings,Studies,,,
+images/small-paintings/studies/37-untitled.jpg,small-paintings,Studies,,,
+images/small-paintings/studies/38-untitled.jpg,small-paintings,Studies,,,
+images/small-paintings/studies/39-untitled.jpg,small-paintings,Studies,,,
+images/small-paintings/studies/40-untitled.jpg,small-paintings,Studies,,,
+images/small-paintings/studies/41-untitled.jpg,small-paintings,Studies,,,
+images/small-paintings/studies/42-untitled.jpg,small-paintings,Studies,,,
+images/small-paintings/studies/43-untitled.jpg,small-paintings,Studies,,,
+images/small-paintings/studies/44-untitled.jpg,small-paintings,Studies,,,
+images/small-paintings/studies/45-untitled.jpg,small-paintings,Studies,,,
+images/small-paintings/studies/46-untitled.jpg,small-paintings,Studies,,,
+images/small-paintings/studies/47-untitled.jpg,small-paintings,Studies,,,
+images/small-paintings/studies/48-untitled.jpg,small-paintings,Studies,,,
+images/small-paintings/studies/49-untitled.jpg,small-paintings,Studies,,,
+images/small-paintings/studies/50-untitled.jpg,small-paintings,Studies,,,
