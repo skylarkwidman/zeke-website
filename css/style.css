@@ -110,6 +110,15 @@ img { max-width: 100%; display: block; }
   color: #404040;
 }
 
+.image-caption {
+  font-size: 14px;
+  line-height: 1.4em;
+  text-align: center;
+  color: var(--text);
+}
+.image-caption span { display: block; }
+.image-caption .image-title { font-style: italic; color: var(--strong); }
+
 /* Project (open gallery) view */
 .project-page h2 {
   font-family: var(--sans);
