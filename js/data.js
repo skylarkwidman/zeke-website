@@ -5,7 +5,7 @@ const SITE = {
   name: "Ezekiel Cambey",
 
   nav: [
-    { label: "Selected Works", href: "index.html" },
+    { label: "Selected Works", href: "./" },
     { label: "Large Paintings", href: "large-paintings.html" },
     { label: "Small Paintings", href: "small-paintings.html" },
     { label: "Works on Paper", href: "works-on-paper.html" },

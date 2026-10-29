@@ -1,12 +1,13 @@
 // Renders the shared header, gallery grids, project views and the lightbox.
 (function () {
   const page = document.body.dataset.page;
-  const here = location.pathname.split("/").pop() || "index.html";
+  // The homepage is linked as "./" so the URL stays at the site root instead of /index.html
+  const here = location.pathname.split("/").pop().replace(/^index\.html$/, "") || "./";
 
   // Header
   const header = document.getElementById("header");
   header.innerHTML = `
-    <h1 class="logo"><a href="index.html">${SITE.name}</a></h1>
+    <h1 class="logo"><a href="./">${SITE.name}</a></h1>
     <button class="menu-toggle" aria-expanded="false">Menu</button>
     <nav class="main-nav">
       <ul>
