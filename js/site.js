@@ -29,6 +29,29 @@
   document.getElementById("footer").textContent = `© ${new Date().getFullYear()} ${SITE.name}`;
   document.title = document.title || SITE.name;
 
+  // Painted background: stacked full-screen layers that crossfade from one painting
+  // to the next as the page scrolls from top to bottom
+  const BACKGROUNDS = [
+    "images/selected-works/09-face-map.jpg",
+    "images/selected-works/05-death-mask.jpg",
+    "images/selected-works/07-worm.jpg",
+  ];
+  const bg = document.createElement("div");
+  bg.className = "page-bg";
+  bg.setAttribute("aria-hidden", "true");
+  bg.innerHTML = BACKGROUNDS.map((src) => `<div style="background-image: url('${src}')"></div>`).join("");
+  document.body.prepend(bg);
+  const layers = [...bg.children];
+  function fadeBackground() {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const t = (max > 0 ? window.scrollY / max : 0) * (layers.length - 1);
+    // Each layer fades in over the one beneath it during its stretch of the scroll
+    layers.forEach((layer, i) => (layer.style.opacity = i ? Math.min(Math.max(t - (i - 1), 0), 1) : 1));
+  }
+  window.addEventListener("scroll", fadeBackground, { passive: true });
+  window.addEventListener("resize", fadeBackground);
+  fadeBackground();
+
   // Minimal CSV parser (handles quoted fields containing commas)
   function parseCsv(text) {
     const rows = [];

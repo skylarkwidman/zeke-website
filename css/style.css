@@ -23,6 +23,29 @@ body {
 a { color: inherit; }
 img { max-width: 100%; display: block; }
 
+/* Painted background (layers crossfade on scroll, see site.js). Raise or lower
+   --bg-veil (0 = paintings at full strength, 1 = plain white) to tune readability. */
+.page-bg {
+  --bg-veil: .7;
+  --bg-blur: 15px;
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+}
+.page-bg div {
+  position: absolute;
+  inset: -15%; /* oversized so the blur's soft edges and the photos' white borders stay off-screen */
+  background: center / cover no-repeat;
+  filter: blur(var(--bg-blur)) saturate(1.2);
+}
+.page-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(252, 252, 252, var(--bg-veil));
+}
+
 #canvas {
   max-width: 1200px;
   margin: 10px auto;
