@@ -125,23 +125,82 @@
       );
     }
 
+    // Booklets open into a reader that turns one page at a time instead of a grid
+    const isBooklets = page === "booklets";
+    const unit = isBooklets ? ["page", "pages"] : ["work", "works"];
+
     function renderIndex() {
-      main.innerHTML = `<div class="thumbs">${projects
+      main.innerHTML = `<div class="thumbs${isBooklets ? " booklet-covers" : ""}">${projects
         .map(
           (p) => `
           <a class="project" href="#${slug(p.title)}">
             <div class="project-image"><img src="${p.images[0].src}" alt="${p.title}" loading="lazy"></div>
             <h2 class="project-title">${p.title}</h2>
-            <div class="project-count">${p.images.length} ${p.images.length === 1 ? "work" : "works"}</div>
+            <div class="project-count">${p.images.length} ${unit[p.images.length === 1 ? 0 : 1]}</div>
           </a>`
         )
         .join("")}</div>`;
     }
 
+    let reader = null;
+
+    function renderReader(p) {
+      const pages = p.images;
+      let at = 0;
+      main.innerHTML = `
+        <div class="reader">
+          <h2>${p.title}</h2>
+          <div class="reader-stage">
+            <button class="reader-prev" aria-label="Previous page">‹</button>
+            <img alt="">
+            <button class="reader-next" aria-label="Next page">›</button>
+          </div>
+          <div class="reader-count"></div>
+          <a class="back-link" href="#">← Back</a>
+        </div>`;
+      const img = main.querySelector(".reader-stage img");
+      const prev = main.querySelector(".reader-prev");
+      const next = main.querySelector(".reader-next");
+
+      function turn(i) {
+        if (i < 0 || i >= pages.length) return;
+        at = i;
+        img.classList.add("turning");
+        img.onload = () => img.classList.remove("turning");
+        img.src = pages[at].src;
+        img.alt = `${p.title}, page ${at + 1}`;
+        main.querySelector(".reader-count").textContent = `${at + 1} / ${pages.length}`;
+        prev.disabled = at === 0;
+        next.disabled = at === pages.length - 1;
+        // Preload the neighbouring pages so turning feels instant
+        [at - 1, at + 1].forEach((j) => pages[j] && (new Image().src = pages[j].src));
+      }
+
+      prev.onclick = () => turn(at - 1);
+      next.onclick = () => turn(at + 1);
+      // Clicking the left or right half of the page turns back or forward
+      img.onclick = (e) => {
+        const r = img.getBoundingClientRect();
+        turn(e.clientX - r.left < r.width / 2 ? at - 1 : at + 1);
+      };
+      let touchX = null;
+      img.addEventListener("touchstart", (e) => (touchX = e.touches[0].clientX), { passive: true });
+      img.addEventListener("touchend", (e) => {
+        const dx = e.changedTouches[0].clientX - touchX;
+        if (Math.abs(dx) > 40) turn(dx < 0 ? at + 1 : at - 1);
+      });
+
+      reader = { step: (d) => turn(at + d) };
+      turn(0);
+    }
+
     function route() {
+      reader = null;
       if (flat) return renderImages(projects);
       const p = projects.find((p) => slug(p.title) === location.hash.slice(1));
-      p ? renderImages(p.images, p.title) : renderIndex();
+      if (!p) renderIndex();
+      else if (isBooklets) return renderReader(p), main.scrollIntoView();
+      else renderImages(p.images, p.title);
       window.scrollTo(0, 0);
     }
 
@@ -176,6 +235,8 @@
     lb.querySelector(".lb-next").onclick = () => step(1);
     lb.addEventListener("click", (e) => e.target === lb && lb.classList.remove("open"));
     document.addEventListener("keydown", (e) => {
+      if (reader && (e.key === "ArrowLeft" || e.key === "ArrowRight"))
+        return reader.step(e.key === "ArrowLeft" ? -1 : 1);
       if (!lb.classList.contains("open")) return;
       if (e.key === "Escape") lb.classList.remove("open");
       if (e.key === "ArrowLeft") step(-1);

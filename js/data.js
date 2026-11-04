@@ -9,6 +9,7 @@ const SITE = {
     { label: "Large Paintings", href: "large-paintings.html" },
     { label: "Small Paintings", href: "small-paintings.html" },
     { label: "Works on Paper", href: "works-on-paper.html" },
+    { label: "Booklets", href: "booklets.html" },
     { label: "Ceramics", href: "ceramics.html" },
     { label: "Installations", href: "installations.html" },
     { label: "CV", href: "cv.html" },

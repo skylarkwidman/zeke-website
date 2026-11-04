@@ -148,6 +148,60 @@ img { max-width: 100%; display: block; }
 }
 .back-link:hover { color: var(--strong); }
 
+/* Booklets: covers shown whole rather than cropped square */
+.booklet-covers .project-image { aspect-ratio: 3 / 4; padding: 14px; }
+.booklet-covers .project-image img { object-fit: contain; }
+
+/* Booklet reader */
+.reader h2 {
+  font-family: var(--sans);
+  font-weight: 300;
+  font-size: 16px;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  text-align: center;
+  margin: 0;
+  padding: 16px 0;
+}
+.reader-stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+.reader-stage img {
+  max-height: calc(100vh - 110px);
+  max-width: calc(100% - 100px);
+  width: auto;
+  object-fit: contain;
+  box-shadow: 0 2px 14px rgba(0, 0, 0, .12);
+  cursor: pointer;
+  user-select: none;
+  transition: opacity .18s ease-out;
+}
+.reader-stage img.turning { opacity: .25; }
+.reader-stage button {
+  flex: none;
+  background: none;
+  border: 0;
+  font-family: var(--sans);
+  font-size: 34px;
+  font-weight: 200;
+  color: #666;
+  cursor: pointer;
+  padding: 10px 12px;
+}
+.reader-stage button:hover { color: var(--strong); }
+.reader-stage button:disabled { visibility: hidden; }
+.reader-count {
+  margin-top: 16px;
+  text-align: center;
+  font-family: var(--sans);
+  font-size: 13px;
+  letter-spacing: .06em;
+  color: var(--muted);
+}
+
 /* Lightbox */
 .lightbox {
   position: fixed;
