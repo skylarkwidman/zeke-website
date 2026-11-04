@@ -148,6 +148,15 @@ img { max-width: 100%; display: block; }
 }
 .back-link:hover { color: var(--strong); }
 
+/* Painting and paper pages: whole image fitted in the square, sitting on the caption line */
+:is([data-page="selected-works"], [data-page="large-paintings"], [data-page="small-paintings"], [data-page="works-on-paper"]) .project-image {
+  background: none;
+}
+:is([data-page="selected-works"], [data-page="large-paintings"], [data-page="small-paintings"], [data-page="works-on-paper"]) .project-image img {
+  object-fit: contain;
+  object-position: center bottom;
+}
+
 /* Booklets: covers shown whole rather than cropped square */
 .booklet-covers .project-image { aspect-ratio: 3 / 4; padding: 14px; }
 .booklet-covers .project-image img { object-fit: contain; }
