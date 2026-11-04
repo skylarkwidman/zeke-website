@@ -158,8 +158,15 @@ img { max-width: 100%; display: block; }
 }
 
 /* Booklets: covers shown whole rather than cropped square */
-.booklet-covers .project-image { aspect-ratio: 3 / 4; padding: 14px; }
-.booklet-covers .project-image img { object-fit: contain; }
+.booklet-covers .project-image { aspect-ratio: 3 / 4; position: relative; }
+/* Placed absolutely: Safari ignores the box's padding when sizing a 100%-height image */
+.booklet-covers .project-image img {
+  position: absolute;
+  inset: 14px;
+  width: calc(100% - 28px);
+  height: calc(100% - 28px);
+  object-fit: contain;
+}
 
 /* Booklet reader */
 .reader h2 {
