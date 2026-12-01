@@ -250,23 +250,43 @@
       lb.querySelector(".lb-main").src = views[view];
       strip.querySelectorAll("img").forEach((t, i) => t.classList.toggle("active", i === view));
     }
+    // While a work is open the page behind it is pinned in place (so only the lightbox scrolls),
+    // then put back at the same scroll position on close. Pinning the body with position: fixed
+    // is what iOS Safari respects; overflow: hidden alone still lets the page scroll there.
+    let pageScroll = 0;
+    function lockPage() {
+      pageScroll = window.scrollY;
+      Object.assign(document.body.style, { position: "fixed", top: `-${pageScroll}px`, left: "0", right: "0" });
+    }
+    function unlockPage() {
+      Object.assign(document.body.style, { position: "", top: "", left: "", right: "" });
+      window.scrollTo(0, pageScroll);
+    }
     function openLightbox(images, i) {
       current = images;
       idx = i;
       show();
+      if (!lb.classList.contains("open")) lockPage();
       lb.classList.add("open");
+      lb.scrollTop = 0;
+    }
+    function closeLightbox() {
+      if (!lb.classList.contains("open")) return;
+      lb.classList.remove("open");
+      unlockPage();
     }
     function step(d) {
       idx = (idx + d + current.length) % current.length;
       show();
+      lb.scrollTop = 0;
     }
-    lb.querySelector(".lb-close").onclick = () => lb.classList.remove("open");
+    lb.querySelector(".lb-close").onclick = closeLightbox;
     lb.querySelector(".lb-prev").onclick = () => step(-1);
     lb.querySelector(".lb-next").onclick = () => step(1);
     lb.querySelector(".lb-cu-prev").onclick = () => showView(view - 1);
     lb.querySelector(".lb-cu-next").onclick = () => showView(view + 1);
     strip.onclick = (e) => e.target.dataset.view && showView(+e.target.dataset.view);
-    lb.addEventListener("click", (e) => e.target === lb && lb.classList.remove("open"));
+    lb.addEventListener("click", (e) => e.target === lb && closeLightbox());
     // Swiping sideways moves between works; the closeup strip keeps its own scrolling
     let touch = null;
     lb.addEventListener("touchstart", (e) => {
@@ -282,7 +302,7 @@
       if (reader && (e.key === "ArrowLeft" || e.key === "ArrowRight"))
         return reader.step(e.key === "ArrowLeft" ? -1 : 1);
       if (!lb.classList.contains("open")) return;
-      if (e.key === "Escape") lb.classList.remove("open");
+      if (e.key === "Escape") closeLightbox();
       if (e.key === "ArrowLeft") step(-1);
       if (e.key === "ArrowRight") step(1);
       if (views.length > 1 && (e.key === "ArrowUp" || e.key === "ArrowDown")) {

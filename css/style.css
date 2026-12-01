@@ -225,12 +225,19 @@ img { max-width: 100%; display: block; }
   background: rgba(255, 255, 255, .97);
   display: none;
   align-items: center;
-  justify-content: center;
   flex-direction: column;
   z-index: 100;
   padding: 40px 80px;
+  /* Scrolls on its own when a work and its caption/closeups are taller than the screen,
+     without the scroll passing through to the page behind */
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
 }
 .lightbox.open { display: flex; }
+/* Centred vertically when it fits, top-aligned (and scrollable) when it doesn't */
+.lightbox::before,
+.lightbox::after { content: ""; margin: auto; }
 .lightbox img { max-height: calc(100vh - 140px); width: auto; object-fit: contain; }
 .lightbox .caption {
   margin-top: 14px;
@@ -249,6 +256,10 @@ img { max-width: 100%; display: block; }
   padding: 10px 16px;
 }
 .lightbox button:hover { color: var(--strong); }
+/* Pinned to the screen so they stay put while a tall work scrolls */
+.lightbox .lb-close,
+.lightbox .lb-prev,
+.lightbox .lb-next { position: fixed; z-index: 1; }
 .lb-close { top: 16px; right: 16px; }
 .lb-prev { left: 10px; top: 50%; transform: translateY(-50%); }
 .lb-next { right: 10px; top: 50%; transform: translateY(-50%); }
