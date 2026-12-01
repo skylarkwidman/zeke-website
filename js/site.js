@@ -267,6 +267,17 @@
     lb.querySelector(".lb-cu-next").onclick = () => showView(view + 1);
     strip.onclick = (e) => e.target.dataset.view && showView(+e.target.dataset.view);
     lb.addEventListener("click", (e) => e.target === lb && lb.classList.remove("open"));
+    // Swiping sideways moves between works; the closeup strip keeps its own scrolling
+    let touch = null;
+    lb.addEventListener("touchstart", (e) => {
+      touch = e.target.closest(".lb-closeups") ? null : { x: e.touches[0].clientX, y: e.touches[0].clientY };
+    }, { passive: true });
+    lb.addEventListener("touchend", (e) => {
+      if (!touch) return;
+      const dx = e.changedTouches[0].clientX - touch.x, dy = e.changedTouches[0].clientY - touch.y;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) step(dx < 0 ? 1 : -1);
+      touch = null;
+    });
     document.addEventListener("keydown", (e) => {
       if (reader && (e.key === "ArrowLeft" || e.key === "ArrowRight"))
         return reader.step(e.key === "ArrowLeft" ? -1 : 1);
