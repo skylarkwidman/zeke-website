@@ -49,12 +49,16 @@
     return body.map((r) => Object.fromEntries(head.map((h, i) => [h, r[i] || ""])));
   }
 
+  // Closeup rows name their painting's path in closeup_of; they show in its lightbox, not the grid
+  const closeups = new Map();
+
   const toImage = (r) => ({
     src: r.path,
     title: r.title,
     medium: r.medium,
     year: r.year,
     caption: [r.title, r.medium, r.year].filter(Boolean).join(", "),
+    closeups: closeups.get(r.path) || [],
   });
 
   // Rows sharing a series become one project; rows without a series stand alone
@@ -73,7 +77,13 @@
     .then((r) => (r.ok ? r.text() : ""))
     .catch(() => "")
     .then((text) => {
-      const rows = text ? parseCsv(text).filter((r) => r.category === page) : [];
+      const all = text ? parseCsv(text) : [];
+      all.forEach((r) => {
+        if (!r.closeup_of) return;
+        if (!closeups.has(r.closeup_of)) closeups.set(r.closeup_of, []);
+        closeups.get(r.closeup_of).push(r.path);
+      });
+      const rows = all.filter((r) => r.category === page && !r.closeup_of);
       if (rows.length)
         SITE.galleries[page] = rows.some((r) => r.series) ? groupBySeries(rows) : rows.map(toImage);
       init();
@@ -209,16 +219,36 @@
     lb.className = "lightbox";
     lb.innerHTML = `
       <button class="lb-close" aria-label="Close">×</button>
-      <button class="lb-prev" aria-label="Previous">‹</button>
-      <img alt="">
+      <button class="lb-prev" aria-label="Previous work">‹</button>
+      <img class="lb-main" alt="">
       <div class="caption"></div>
-      <button class="lb-next" aria-label="Next">›</button>`;
+      <div class="lb-closeups">
+        <button class="lb-cu-prev" aria-label="Previous closeup">←</button>
+        <div class="lb-strip"></div>
+        <button class="lb-cu-next" aria-label="Next closeup">→</button>
+      </div>
+      <button class="lb-next" aria-label="Next work">›</button>`;
     document.body.appendChild(lb);
-    let current = [], idx = 0;
+    const strip = lb.querySelector(".lb-strip");
+    let current = [], idx = 0, views = [], view = 0;
 
+    // The big side arrows move between works; the small arrows under the image move between
+    // a work's views (the full painting first, then its closeups)
     function show() {
-      lb.querySelector("img").src = current[idx].src;
-      lb.querySelector(".caption").textContent = current[idx].caption;
+      const im = current[idx];
+      views = [im.src, ...(im.closeups || [])];
+      view = 0;
+      lb.querySelector(".caption").textContent = im.caption;
+      lb.classList.toggle("has-closeups", views.length > 1);
+      strip.innerHTML = views
+        .map((src, i) => `<img src="${src}" data-view="${i}" alt="${i ? `Closeup ${i}` : "Full view"}">`)
+        .join("");
+      showView(0);
+    }
+    function showView(v) {
+      view = (v + views.length) % views.length;
+      lb.querySelector(".lb-main").src = views[view];
+      strip.querySelectorAll("img").forEach((t, i) => t.classList.toggle("active", i === view));
     }
     function openLightbox(images, i) {
       current = images;
@@ -233,6 +263,9 @@
     lb.querySelector(".lb-close").onclick = () => lb.classList.remove("open");
     lb.querySelector(".lb-prev").onclick = () => step(-1);
     lb.querySelector(".lb-next").onclick = () => step(1);
+    lb.querySelector(".lb-cu-prev").onclick = () => showView(view - 1);
+    lb.querySelector(".lb-cu-next").onclick = () => showView(view + 1);
+    strip.onclick = (e) => e.target.dataset.view && showView(+e.target.dataset.view);
     lb.addEventListener("click", (e) => e.target === lb && lb.classList.remove("open"));
     document.addEventListener("keydown", (e) => {
       if (reader && (e.key === "ArrowLeft" || e.key === "ArrowRight"))
@@ -241,6 +274,10 @@
       if (e.key === "Escape") lb.classList.remove("open");
       if (e.key === "ArrowLeft") step(-1);
       if (e.key === "ArrowRight") step(1);
+      if (views.length > 1 && (e.key === "ArrowUp" || e.key === "ArrowDown")) {
+        e.preventDefault();
+        showView(view + (e.key === "ArrowUp" ? -1 : 1));
+      }
     });
 
     window.addEventListener("hashchange", route);

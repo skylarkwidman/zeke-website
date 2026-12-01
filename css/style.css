@@ -253,6 +253,27 @@ img { max-width: 100%; display: block; }
 .lb-prev { left: 10px; top: 50%; transform: translateY(-50%); }
 .lb-next { right: 10px; top: 50%; transform: translateY(-50%); }
 
+/* Closeups: a strip of views under the image, with its own smaller arrows */
+.lb-closeups { display: none; align-items: center; gap: 8px; margin-top: 14px; max-width: 100%; }
+.lightbox.has-closeups .lb-closeups { display: flex; }
+.lightbox.has-closeups .lb-main { max-height: calc(100vh - 230px); }
+.lightbox .lb-closeups button { position: static; font-size: 18px; padding: 6px 8px; }
+.lb-strip { display: flex; gap: 8px; overflow-x: auto; padding: 4px; }
+.lightbox .lb-strip img {
+  flex: none;
+  width: 56px;
+  height: 56px;
+  max-height: none;
+  object-fit: cover;
+  cursor: pointer;
+  opacity: .45;
+  outline: 1px solid transparent;
+  outline-offset: 2px;
+  transition: opacity .14s ease-out;
+}
+.lightbox .lb-strip img:hover { opacity: .8; }
+.lightbox .lb-strip img.active { opacity: 1; outline-color: #999; }
+
 /* Text pages */
 .text-page { max-width: 760px; margin: 0 auto; }
 .text-page h2 {
