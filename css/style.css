@@ -320,6 +320,7 @@ img { max-width: 100%; display: block; }
 .text-page p { margin: 0 0 .4em; }
 .text-page .lead { text-align: center; margin-bottom: 2em; }
 .cv-row { display: grid; grid-template-columns: 60px 1fr; gap: 0 12px; }
+.cv-portrait { width: 100%; max-width: 400px; height: auto; margin: 1em 0 0; }
 
 .contact-form { display: grid; gap: 14px; margin-top: 24px; }
 .contact-form label { font-size: 14px; letter-spacing: 1px; text-transform: uppercase; }
