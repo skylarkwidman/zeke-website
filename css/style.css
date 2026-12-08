@@ -135,6 +135,12 @@ img { max-width: 100%; display: block; }
   text-align: center;
   margin: 0 0 30px;
 }
+.project-description {
+  max-width: 640px;
+  margin: -14px auto 30px;
+  text-align: center;
+  color: var(--text);
+}
 .back-link {
   display: block;
   margin-top: 40px;

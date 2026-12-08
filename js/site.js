@@ -66,8 +66,11 @@
     const groups = new Map();
     rows.forEach((r) => {
       const key = r.series || r.title;
-      if (!groups.has(key)) groups.set(key, { title: key, images: [] });
-      groups.get(key).images.push(toImage(r));
+      if (!groups.has(key)) groups.set(key, { title: key, images: [], description: "" });
+      const g = groups.get(key);
+      g.images.push(toImage(r));
+      // A row's description (e.g. a show's write-up) is shown under its series title
+      if (r.description && !g.description) g.description = r.description;
     });
     return [...groups.values()];
   }
@@ -112,10 +115,11 @@
         </div>`;
     }
 
-    function renderImages(images, title) {
+    function renderImages(images, title, description) {
       main.innerHTML = `
         <div class="project-page">
           ${title ? `<h2>${title}</h2>` : ""}
+          ${description ? `<p class="project-description">${description}</p>` : ""}
           <div class="thumbs">${images
             .map(
               (im, i) => `
@@ -210,7 +214,7 @@
       const p = projects.find((p) => slug(p.title) === location.hash.slice(1));
       if (!p) renderIndex();
       else if (isBooklets) return renderReader(p), main.scrollIntoView();
-      else renderImages(p.images, p.title);
+      else renderImages(p.images, p.title, p.description);
       window.scrollTo(0, 0);
     }
 
