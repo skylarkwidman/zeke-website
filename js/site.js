@@ -1,8 +1,10 @@
 // Renders the shared header, gallery grids, project views and the lightbox.
 (function () {
   const page = document.body.dataset.page;
-  // The homepage is linked as "./" so the URL stays at the site root instead of /index.html
-  const here = location.pathname.split("/").pop().replace(/^index\.html$/, "") || "./";
+  // The homepage is linked as "./" so the URL stays at the site root instead of /index.html.
+  // Vercel serves pages without ".html" (cleanUrls in vercel.json), so it's ignored when matching.
+  const bare = (href) => href.replace(/\.html$/, "").replace(/^index$/, "") || "./";
+  const here = bare(location.pathname.split("/").pop());
 
   // Header
   const header = document.getElementById("header");
@@ -14,7 +16,7 @@
         ${SITE.nav
           .map(
             (item) =>
-              `<li class="${item.href === here ? "active-link" : ""}"><a href="${item.href}">${item.label}</a></li>`
+              `<li class="${bare(item.href) === here ? "active-link" : ""}"><a href="${item.href}">${item.label}</a></li>`
           )
           .join("")}
       </ul>
