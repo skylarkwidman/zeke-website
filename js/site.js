@@ -107,6 +107,15 @@
     // A flat list of images (no projects) renders as one grid that opens straight into the lightbox
     const flat = !projects[0].images;
 
+    // Grids and the closeup strip show the small copies made by scripts/make-thumbs.sh
+    // (falling back to the original if one is missing); opening a work shows the original.
+    // The first row loads straight away, the rest only as they scroll near.
+    const thumb = (src) => (/\.jpe?g$/i.test(src) ? src.replace(/^images\//, "images/thumbs/") : src);
+    function thumbImg(src, alt, i) {
+      const priority = i < 6 ? `loading="eager" fetchpriority="high"` : `loading="lazy"`;
+      return `<img src="${thumb(src)}" alt="${alt}" ${priority} onerror="this.onerror=null;this.src='${src}'">`;
+    }
+
     function captionHtml(im) {
       if (!im.title) return `<div class="image-caption">${im.caption}</div>`;
       return `
@@ -126,7 +135,7 @@
             .map(
               (im, i) => `
               <a class="project" href="#" data-index="${i}">
-                <div class="project-image"><img src="${im.src}" alt="${im.caption}" loading="lazy"></div>
+                <div class="project-image">${thumbImg(im.src, im.caption, i)}</div>
                 ${captionHtml(im)}
               </a>`
             )
@@ -148,9 +157,9 @@
     function renderIndex() {
       main.innerHTML = `<div class="thumbs${isBooklets ? " booklet-covers" : ""}">${projects
         .map(
-          (p) => `
+          (p, i) => `
           <a class="project" href="#${slug(p.title)}">
-            <div class="project-image"><img src="${p.images[0].src}" alt="${p.title}" loading="lazy"></div>
+            <div class="project-image">${thumbImg(p.images[0].src, p.title, i)}</div>
             <h2 class="project-title">${p.title}</h2>
             <div class="project-count">${p.images.length} ${unit[p.images.length === 1 ? 0 : 1]}</div>
           </a>`
@@ -247,7 +256,7 @@
       lb.querySelector(".caption").textContent = im.caption;
       lb.classList.toggle("has-closeups", views.length > 1);
       strip.innerHTML = views
-        .map((src, i) => `<img src="${src}" data-view="${i}" alt="${i ? `Closeup ${i}` : "Full view"}">`)
+        .map((src, i) => `<img src="${thumb(src)}" data-view="${i}" alt="${i ? `Closeup ${i}` : "Full view"}" onerror="this.onerror=null;this.src='${src}'">`)
         .join("");
       showView(0);
     }
