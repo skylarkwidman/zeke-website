@@ -260,10 +260,34 @@
         .join("");
       showView(0);
     }
+    // Full-size originals are fetched once and kept, so stepping back and forth is instant
+    const originals = new Map();
+    function loadOriginal(src) {
+      if (!originals.has(src))
+        originals.set(src, new Promise((done) => {
+          const img = new Image();
+          img.onload = img.onerror = () => done();
+          img.src = src;
+        }));
+      return originals.get(src);
+    }
+    // The thumbnail (already loaded by the grid) shows at once; the original replaces it when
+    // ready, then the neighbouring works and the next closeup are fetched ahead of time
+    let showing = 0;
     function showView(v) {
       view = (v + views.length) % views.length;
-      lb.querySelector(".lb-main").src = views[view];
+      const src = views[view], main = lb.querySelector(".lb-main"), ticket = ++showing;
+      main.onerror = () => { main.onerror = null; main.src = src; };
+      main.src = thumb(src);
       strip.querySelectorAll("img").forEach((t, i) => t.classList.toggle("active", i === view));
+      loadOriginal(src).then(() => {
+        if (ticket !== showing) return;
+        main.onerror = null;
+        main.src = src;
+        const n = current.length;
+        [current[(idx + 1) % n], current[(idx - 1 + n) % n]].forEach((im) => loadOriginal(im.src));
+        if (views[view + 1]) loadOriginal(views[view + 1]);
+      });
     }
     // While a work is open the page behind it is pinned in place (so only the lightbox scrolls),
     // then put back at the same scroll position on close. Pinning the body with position: fixed
