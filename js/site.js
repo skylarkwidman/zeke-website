@@ -89,9 +89,12 @@
         closeups.get(r.closeup_of).push(r.path);
       });
       const rows = all.filter((r) => r.category === page && !r.closeup_of);
+      // These pages show every work in one grid that opens straight into the lightbox,
+      // even when the CSV groups them into a series
+      const flatPages = ["installations"];
       if (rows.length)
-        SITE.galleries[page] = rows.some((r) => r.series) ? groupBySeries(rows) : rows.map(toImage);
-      init();
+        SITE.galleries[page] =
+          rows.some((r) => r.series) && !flatPages.includes(page) ? groupBySeries(rows) : rows.map(toImage);      init();
     });
 
   function init() {

@@ -154,11 +154,11 @@ img { max-width: 100%; display: block; }
 }
 .back-link:hover { color: var(--strong); }
 
-/* Painting and paper pages: whole image fitted in the square, sitting on the caption line */
-:is([data-page="selected-works"], [data-page="large-paintings"], [data-page="small-paintings"], [data-page="works-on-paper"]) .project-image {
+/* Painting, paper and installation pages: whole image fitted in the square, sitting on the caption line */
+:is([data-page="selected-works"], [data-page="large-paintings"], [data-page="small-paintings"], [data-page="works-on-paper"], [data-page="installations"]) .project-image {
   background: none;
 }
-:is([data-page="selected-works"], [data-page="large-paintings"], [data-page="small-paintings"], [data-page="works-on-paper"]) .project-image img {
+:is([data-page="selected-works"], [data-page="large-paintings"], [data-page="small-paintings"], [data-page="works-on-paper"], [data-page="installations"]) .project-image img {
   object-fit: contain;
   object-position: center bottom;
 }
